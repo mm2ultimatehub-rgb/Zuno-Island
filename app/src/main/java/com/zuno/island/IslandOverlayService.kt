@@ -61,7 +61,7 @@ class IslandOverlayService : Service() {
     private fun registerNotificationReceiver() {
         val filter = IntentFilter(ACTION_ISLAND_NOTIFICATION)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(notificationReceiver, filter, RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") registerReceiver(notificationReceiver, filter)
+        else registerReceiver(notificationReceiver, filter)
         receiverRegistered = true
     }
 
@@ -107,7 +107,7 @@ class IslandOverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = statusBarSafeOffset()
+            y = dp(6)
         }
         islandView = root
         titleView = title
@@ -118,12 +118,6 @@ class IslandOverlayService : Service() {
             detailView = null
             stopSelf()
         }
-    }
-
-    private fun statusBarSafeOffset(): Int {
-        val resourcesId = resources.getIdentifier("status_bar_height", "dimen", "android")
-        val statusBar = if (resourcesId > 0) resources.getDimensionPixelSize(resourcesId) else dp(24)
-        return (statusBar - dp(7)).coerceAtLeast(dp(4))
     }
 
     private fun expand(show: Boolean) {
