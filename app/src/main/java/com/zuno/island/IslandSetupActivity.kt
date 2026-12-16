@@ -39,8 +39,14 @@ class IslandSetupActivity : ComponentActivity() {
                         Text("Sistem adasını devral", style = MaterialTheme.typography.headlineSmall)
                         Text("Cihaz: $maker $model · Android ${Build.VERSION.RELEASE}", color = SetupMuted)
                         SetupCard("1 · Android'in kendi ada özelliğini kontrol et",
-                            "Ayarlar uygulamasında arama bölümünü aç. “Dynamic Island”, “Dinamik bildirim”, “Bildirim efektleri” veya “Durum çubuğu” ifadelerini ara. Cihazında bu özelliği kapatma seçeneği varsa kapat. Menü isimleri HyperOS sürümüne göre değişebilir.") {
+                            "Ayarlar uygulamasında arama bölümünü aç. “Hyper Island”, “Notification spotlight” veya “Bildirim spot ışığı” ifadelerini ara. Varsa uygulama bazında kapat. HyperOS 3 sürümlerinde tüm adayı tek tuşla kapatma seçeneği bulunmayabilir; adayı yana kaydırmak yalnızca geçici olarak gizler.") {
                             startActivity(Intent(Settings.ACTION_SETTINGS))
+                        }
+                        if (Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true) || Build.BRAND.equals("POCO", ignoreCase = true)) {
+                            Text(
+                                "POCO / Xiaomi notu: HyperOS sürümüne göre Ayarlar → Bildirimler ve durum çubuğu → Uygulama bildirimleri bölümünde ilgili uygulamanın “Notification spotlight / Bildirim spot ışığı” seçeneği bulunabilir. Bu, yalnızca seçilen uygulamanın ada bildirimlerini etkiler; sistem adasını tamamen kaldırdığı garanti değildir.",
+                                color = SetupAqua, style = MaterialTheme.typography.bodySmall
+                            )
                         }
                         SetupCard("2 · Zuno'nun üst katman iznini aç",
                             "Diğer uygulamaların üzerinde göster izni açık olmalı. Bu izin Zuno'nun kamera deliği çevresinde görünmesini sağlar.") {
